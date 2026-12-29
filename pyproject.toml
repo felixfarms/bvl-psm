@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bvl-psm"
+version = "0.1.0"
+description = "Local copy of the German plant protection product database (BVL): authorisations, uses, rates, restrictions"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Felix Wierling" }]
+keywords = ["agriculture", "plant protection", "pesticides", "BVL", "Pflanzenschutzmittel", "PSM-API", "SQLite"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+bvl-psm = "bvl_psm.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/felixfarms/bvl-psm"
+Issues = "https://github.com/felixfarms/bvl-psm/issues"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
